@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RideShare Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="overlay">
+    <h1>Welcome to RideShare</h1>
+    <p>Fast, affordable, and eco-friendly travel. Post or find rides with verified drivers.</p>
+
+    {% if session.get('user') %}
+      <h3>Hello, {{ session['user'] }} 👋</h3>
+    {% endif %}
+
+    <a href="/register" class="button">Create Account</a>
+    <a href="/login" class="button">Login</a>
+    <a href="/post" class="button">Post a Ride</a>
+    <a href="/search" class="button">Find a Ride</a>
+    <a href="/profile" class="button">View Profile</a>
+
+    {% if session.get('user') %}
+      <a href="/logout" class="button">Logout</a>
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Ride History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Your Ride History</h2>
+  {% if rides %}
+    <ul>
+      {% for r in rides %}
+        <li>{{ r.origin }} → {{ r.destination }} on {{ r.date }} ({{ r.seats }} seats)</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>You haven’t posted any rides yet.</p>
+  {% endif %}
+  <a href="{{ url_for('post') }}">Post a New Ride</a>
+</body>
+</html>

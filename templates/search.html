@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Rides</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Find a Ride</h2>
+  <form method="POST">
+    <input name="origin" placeholder="Origin" required>
+    <input name="destination" placeholder="Destination" required>
+    <button type="submit">Search</button>
+  </form>
+
+  <ul>
+    {% for r in results %}
+      <li>
+        {{ r.driver }} — {{ r.origin }} to {{ r.destination }} on {{ r.date }} ({{ r.seats }} seats)<br>
+        📞 {{ r.mobile }} | 💬 {{ r.whatsapp }}
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
